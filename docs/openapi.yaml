@@ -1,0 +1,270 @@
+openapi: 3.0.3
+info:
+  title: Coders & IA Community API
+  description: |
+    Backend API para la plataforma Coders & IA Community.
+    Esta documentación incluye todos los endpoints planificados (stubs para módulos futuros).
+  version: 1.0.0
+  contact:
+    name: Coders & IA Community
+    email: dev@codersiacommunity.com
+
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Desarrollo local
+  - url: https://api.codersiacommunity.com/v1
+    description: Producción
+
+tags:
+  - name: Health
+    description: Endpoints de salud del sistema
+  - name: Auth
+    description: Autenticación y gestión de usuarios (Módulo 1)
+  - name: Resources
+    description: Gestión de recursos educativos (Módulo 2)
+  - name: Events
+    description: Calendario y eventos (Módulo 3)
+  - name: Members
+    description: Comunidad y perfiles (Módulo 4)
+  - name: Repositories
+    description: Integración con repositorios (Módulo 5)
+  - name: AI
+    description: IA y búsqueda semántica (Módulo 6)
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string
+          example: "Error message"
+        errors:
+          type: object
+          nullable: true
+
+    Success:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: "Operation successful"
+        data:
+          type: object
+          nullable: true
+
+    Pagination:
+      type: object
+      properties:
+        current_page:
+          type: integer
+        per_page:
+          type: integer
+        total:
+          type: integer
+        last_page:
+          type: integer
+
+paths:
+  /health:
+    get:
+      tags:
+        - Health
+      summary: Health check
+      description: Verifica el estado de salud del sistema y sus servicios
+      responses:
+        '200':
+          description: Sistema operacional
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      status:
+                        type: string
+                        enum: [operational, degraded]
+                      timestamp:
+                        type: string
+                        format: date-time
+                      services:
+                        type: object
+                        properties:
+                          database:
+                            type: object
+                            properties:
+                              status:
+                                type: string
+                                enum: [healthy, unhealthy]
+                              connection:
+                                type: string
+                          redis:
+                            type: object
+                            properties:
+                              status:
+                                type: string
+                                enum: [healthy, unhealthy]
+
+  /auth/register:
+    post:
+      tags:
+        - Auth
+      summary: Registro de usuario (Módulo 1)
+      description: Endpoint stub para registro - implementación pendiente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - email
+                - password
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+      responses:
+        '201':
+          description: Usuario registrado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+
+  /auth/login:
+    post:
+      tags:
+        - Auth
+      summary: Login de usuario (Módulo 1)
+      description: Endpoint stub para login - implementación pendiente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+      responses:
+        '200':
+          description: Login exitoso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+
+  /resources:
+    get:
+      tags:
+        - Resources
+      summary: Listar recursos (Módulo 2)
+      description: Endpoint stub - implementación pendiente
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Lista de recursos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+
+  /events:
+    get:
+      tags:
+        - Events
+      summary: Listar eventos (Módulo 3)
+      description: Endpoint stub - implementación pendiente
+      responses:
+        '200':
+          description: Lista de eventos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+
+  /members:
+    get:
+      tags:
+        - Members
+      summary: Listar miembros (Módulo 4)
+      description: Endpoint stub - implementación pendiente
+      responses:
+        '200':
+          description: Lista de miembros
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+
+  /repositories:
+    get:
+      tags:
+        - Repositories
+      summary: Listar repositorios (Módulo 5)
+      description: Endpoint stub - implementación pendiente
+      responses:
+        '200':
+          description: Lista de repositorios
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+
+  /ai/search:
+    post:
+      tags:
+        - AI
+      summary: Búsqueda semántica (Módulo 6)
+      description: Endpoint stub - implementación pendiente
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Resultados de búsqueda
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
